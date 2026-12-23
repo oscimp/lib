@@ -48,3 +48,13 @@ int fpgagen_recv_conf(char *filename, int reg, int *value)
 	close(fpgagen);
 	return 0;
 }
+
+int fpgagen_readl(int fpgagen, uint32_t reg, uint32_t *value)
+{
+	return ioctl(fpgagen, FPGAGEN_GET_REGISTER(reg << 2), value);
+}
+
+int fpgagen_writel(int fpgagen, uint32_t reg, uint32_t value)
+{
+	return ioctl(fpgagen, FPGAGEN_SET_REGISTER(reg << 2), &value);
+}
